@@ -10,11 +10,11 @@
 |---|---|
 | [`prompts/01_本机Agent完整版.md`](prompts/01_本机Agent完整版.md) | **首选**。整段复制给能读本机文件的 Agent：盘点 → 确认隐私口径 → 只读解析与去重 → 生成报告、分享卡与卡片 |
 | [`prompts/02_聊天导出轻量版.md`](prompts/02_聊天导出轻量版.md) | 只有部分聊天记录/导出文件时用；明确写「仅覆盖本次导出，不是全年总数」，不估算 |
-| [`prompts/03_小红书卡片版.md`](prompts/03_小红书卡片版.md) | 把脱敏聚合数据变成 9 张 1080×1440 竖版卡片；不绑定任何人的具体数字 |
+| [`prompts/03_小红书卡片版.md`](prompts/03_小红书卡片版.md) | 把脱敏聚合数据变成 9 张 1080×1440 年度手记式竖版卡片；不绑定任何人的具体数字 |
 | [`skills/ai-annual-report/SKILL.md`](skills/ai-annual-report/SKILL.md) | 可放进 Agent 技能目录的 Skill |
 | [`skills/ai-annual-report/references/schema.md`](skills/ai-annual-report/references/schema.md) | 统计口径、去重顺序、`report_data.json` / `public_stats.json` schema |
 | [`skills/ai-annual-report/references/privacy.md`](skills/ai-annual-report/references/privacy.md) | 私密版与公开版分层、脱敏检查清单 |
-| [`skills/ai-annual-report/references/design.md`](skills/ai-annual-report/references/design.md) | 报告版式、1080×1440 卡片、1080×1920 分享卡的通用视觉规范 |
+| [`skills/ai-annual-report/references/design.md`](skills/ai-annual-report/references/design.md) | 报告版式、年度手记式 1080×1440 卡片（一页一场景 + 第一人称叙述 + 被点亮的数字）、1080×1920 分享卡的通用视觉规范 |
 | [`docs/counting.md`](docs/counting.md) | 怎么定义对话、本人发言、来源、话题、工具调用与 token |
 | [`docs/xiaohongshu-template.md`](docs/xiaohongshu-template.md) | 发布文案的通用结构（标题/正文/标签/置顶评论），所有数字留空由你的报告填入 |
 | [`docs/faq.md`](docs/faq.md) | 常见问题与边界 |

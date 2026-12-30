@@ -84,7 +84,7 @@ Design: follow `references/design.md`. Use big editorial numerals, readable body
 
 ### 5. Make Xiaohongshu cards (optional)
 
-If requested, build a 9-card 1080×1440 set as HTML and screenshot each `.card` with headless Chrome/Playwright. Validate each card is exactly 1080×1440, no text overflows, footer stays inside padding, and no private tokens appear. Include `cards/render_cards.py` or equivalent script.
+If requested, build a 9-card 1080×1440 set as HTML and screenshot each `.card` with headless Chrome/Playwright. Follow the **annual-diary** direction in `references/design.md`: each card is its own scene with a first-person diary line, one or two highlighted numbers and a single visual motif (window, pillars, steps, calendar wall, halo, speech bubbles, etc.) rather than repeated UI chrome (header labels, page numbers, footer links, glass data panels or tables). Validate each card is exactly 1080×1440, no text overflows or overlaps another block, footer/meta stays inside padding, and no private tokens appear. Include `cards/render_cards.py` or equivalent script.
 
 ### 6. Verify before delivery
 
