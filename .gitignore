@@ -1,0 +1,25 @@
+# local/private outputs — never commit
+data/
+raw/
+logs/
+reports/
+outputs/
+.env
+.env.*
+redaction_map.json
+wordlist*.txt
+private/
+*.jsonl
+*.zstd
+*.db
+*.sqlite*
+*.log
+
+# OS / editor / Python
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+node_modules/
