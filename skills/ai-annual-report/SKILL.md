@@ -19,7 +19,7 @@ Do not use for: company-wide usage reporting, scraping browser history without c
 ## Non-negotiables
 
 1. **Read-only on source logs.** Never modify, delete, rename or write back to source directories. Copy SQLite + `-wal` + `-shm` to a temp folder before querying.
-2. **No silent invention.** If a source is unreadable or a field is missing, write "无法读取 / 未计入"; never estimate,补零 or make up a number. Estimated values must be marked `≈`.
+2. **No silent invention.** If a source is unreadable or a field is missing, write "无法读取 / 未计入" and leave it out; never pad zeros or make up a number. Prefer not to estimate; if an estimate is unavoidable, mark it `≈` and state the basis.
 3. **Privacy before rendering.** Scan first, confirm a redaction policy with the user, build a redaction map; public outputs must contain no real names, schools, employers, labs, advisors, project codes, patents/unpublished results, raw prompts, paths, emails, phones, session IDs or keys.
 4. **Human confirmation for external publishing.** Do not post to social platforms, `git push`, create a public repo or release without the user's explicit approval after showing the final files and verification.
 5. **Offline deliverables.** HTML/CSS/JS/fonts/images must work with `file://`; no remote scripts, fonts, trackers or images. No autoplay audio.
@@ -50,7 +50,7 @@ Follow `references/schema.md` for definitions and output shape.
 1. Propose a redaction map: real value → public label.
 2. Confirm with the user. Default public label: a user-chosen anonymous alias such as "一位 AI 使用者"; never use a real name, school, employer or project name.
 3. Rebuild public outputs from sanitized data + rewritten prose — never publish the private HTML after manual "find and replace".
-4. Run `scripts/check_public.py` plus a user-specific wordlist held outside the repo; read the report before delivery.
+4. Run `python scripts/check_public.py <public-dir> --words <wordlist>` from the installed Skill root (the script is bundled at `scripts/check_public.py`; the repository root has a copy too), plus a user-specific wordlist held outside the repo; read the report before delivery.
 
 See `references/privacy.md` for the full checklist.
 
@@ -63,7 +63,7 @@ report.html                # private, single-file offline
 report_public.html         # redacted public edition (optional)
 data/report_data.json      # aggregate stats only, no raw prompts
 share-card.png             # 1080×1920, aggregates + redacted labels only
-cards/cards.html + 01..09_*.png  # 1080×1440 Xiaohongshu set (optional)
+cards/cards.html + 00..09_*.png  # 1080×1440 Xiaohongshu set (optional; 00 is the text-only cover)
 privacy-report.txt         # scan summary, no sensitive values printed
 README.md                  # sources, method, limits, rebuild steps
 ```
@@ -84,7 +84,7 @@ Design: follow `references/design.md`. Use big editorial numerals, readable body
 
 ### 5. Make Xiaohongshu cards (optional)
 
-If requested, build a 9-card 1080×1440 set as HTML and screenshot each `.card` with headless Chrome/Playwright. Follow the **annual-diary** direction in `references/design.md`: each card is its own scene with a first-person diary line, one or two highlighted numbers and a single visual motif (window, pillars, steps, calendar wall, halo, speech bubbles, etc.) rather than repeated UI chrome (header labels, page numbers, footer links, glass data panels or tables). Validate each card is exactly 1080×1440, no text overflows or overlaps another block, footer/meta stays inside padding, and no private tokens appear. Include `cards/render_cards.py` or equivalent script.
+If requested, build a 9–10-card 1080×1440 set as HTML and screenshot each `.card` with headless Chrome/Playwright. Follow the **annual-diary** direction in `references/design.md`: open with a text-only **theme cover** (large title + one atmospheric main visual, no statistics, year, page number or repo link; optional author-chosen public alias), then make each content card its own scene with a first-person diary line, one or two highlighted numbers and a single data-driven visual motif rather than repeated UI chrome (header labels, page numbers, footer links, glass data panels or tables). Validate each card is exactly 1080×1440, no text overflows or overlaps another block, footer/meta stays inside padding, the text-only cover contains no digits unless the author's public alias requires it, and no private tokens appear. Include `cards/render_cards.py` or equivalent script.
 
 ### 6. Verify before delivery
 
@@ -102,7 +102,7 @@ Run and report:
 - `references/schema.md` — data schema, counting definitions, derived metrics.
 - `references/privacy.md` — redaction categories, public/private split, scanning checklist.
 - `references/design.md` — visual system for offline HTML, 1080×1440 cards, 1080×1920 share card.
-- `prompts/` in the repository — copy-paste prompts for full local, light chat-export, and card-only flows.
+- `prompts/` in the source repository (not copied into the installed Skill) — copy-paste prompts for full local, light chat-export, and card-only flows.
 
 ## Boundaries
 

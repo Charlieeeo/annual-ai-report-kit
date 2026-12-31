@@ -6,7 +6,7 @@
 
 ### 能读哪些工具？
 
-Prompt 给出常见本地路径与读取原则（Claude Code、Codex、Cursor、DSH / DeepSeek Harness、WorkBuddy、MiMo Desktop、QwenWork、Qoder 等），但要求 Agent **先盘点你本机实际安装与可读性**，再写适配器；不同版本路径会变。ChatGPT / Claude 等聊天导出用 `prompts/02_聊天导出轻量版.md`；它只统计你实际提供的记录。
+Prompt 给出常见本地路径与读取原则（Claude Code、Codex、Cursor、DSH / DeepSeek Harness、WorkBuddy、MiMo Desktop 等），但要求 Agent **先盘点你本机实际安装与可读性**，再写适配器；不同版本路径会变。ChatGPT / Claude 等聊天导出用 `prompts/02_聊天导出轻量版.md`；它只统计你实际提供的记录。
 
 ### 为什么我的数字可能比预期少？
 
@@ -14,9 +14,9 @@ Prompt 给出常见本地路径与读取原则（Claude Code、Codex、Cursor、
 
 ### 为什么来源数不等于对话总数？
 
-历史归档工具（如 CherryStudio、ZCode、QwenWork、Qoder）可能被导入到主工具（如 DSH）的会话库，合并去重后形成同一个对话簇；同一平台的多个工作区也合并为一条。请在报告里解释来源与对话簇的关系，不要重复计数。
+历史归档工具的记录可能被导入到主工具的会话库，合并去重后形成同一个对话簇；同一平台的多个工作区也合并为一条。不同工具的归并方式以本机实际日志结构为准，请在报告里解释来源与对话簇的关系，不要重复计数。
 
-### Token 为什么这么大？和账单对不上正常吗？
+### Token 数字和账单为什么对不上？
 
 Token 是日志字段的求和，可能含推理/工具轮次/缓存读取；不同平台定义不同，不能直接相加或当账单。本仓库不按价格估算花费；缺失字段不补零；估算值必须标 `≈`。
 

@@ -10,16 +10,16 @@
 |---|---|
 | [`prompts/01_本机Agent完整版.md`](prompts/01_本机Agent完整版.md) | **首选**。整段复制给能读本机文件的 Agent：盘点 → 确认隐私口径 → 只读解析与去重 → 生成报告、分享卡与卡片 |
 | [`prompts/02_聊天导出轻量版.md`](prompts/02_聊天导出轻量版.md) | 只有部分聊天记录/导出文件时用；明确写「仅覆盖本次导出，不是全年总数」，不估算 |
-| [`prompts/03_小红书卡片版.md`](prompts/03_小红书卡片版.md) | 把脱敏聚合数据变成 9 张 1080×1440 年度手记式竖版卡片；不绑定任何人的具体数字 |
+| [`prompts/03_小红书卡片版.md`](prompts/03_小红书卡片版.md) | 把脱敏聚合数据变成约 9–10 张 1080×1440 年度手记式竖版卡片（含 1 张纯主题封面）；不绑定任何人的具体数字、标题或意象 |
 | [`skills/ai-annual-report/SKILL.md`](skills/ai-annual-report/SKILL.md) | 可放进 Agent 技能目录的 Skill |
-| [`skills/ai-annual-report/references/schema.md`](skills/ai-annual-report/references/schema.md) | 统计口径、去重顺序、`report_data.json` / `public_stats.json` schema |
+| [`skills/ai-annual-report/references/schema.md`](skills/ai-annual-report/references/schema.md) | 统计口径、去重顺序、`data/report_data.json` / `data/public_stats.json` schema 与自洽的虚构示意值 |
 | [`skills/ai-annual-report/references/privacy.md`](skills/ai-annual-report/references/privacy.md) | 私密版与公开版分层、脱敏检查清单 |
 | [`skills/ai-annual-report/references/design.md`](skills/ai-annual-report/references/design.md) | 报告版式、年度手记式 1080×1440 卡片（一页一场景 + 第一人称叙述 + 被点亮的数字）、1080×1920 分享卡的通用视觉规范 |
 | [`docs/counting.md`](docs/counting.md) | 怎么定义对话、本人发言、来源、话题、工具调用与 token |
 | [`docs/xiaohongshu-template.md`](docs/xiaohongshu-template.md) | 发布文案的通用结构（标题/正文/标签/置顶评论），所有数字留空由你的报告填入 |
 | [`docs/faq.md`](docs/faq.md) | 常见问题与边界 |
 | [`PRIVACY.md`](PRIVACY.md) | 隐私原则：只读本地、不上传、发布前人工确认 |
-| [`scripts/check_public.py`](scripts/check_public.py) | 公开目录的通用隐私模式扫描（路径/邮箱/密钥/会话 ID；可加自己的私密词表） |
+| [`scripts/check_public.py`](scripts/check_public.py) | 公开目录的通用隐私模式扫描（路径/邮箱/密钥/会话 ID；可加自己的私密词表）；Skill 目录内也自带一份副本 |
 
 ## 快速开始
 
@@ -30,9 +30,10 @@
 3. 先回答它的盘点简报与隐私问题：展示名称/匿名代号、要隐藏或模糊的字段、是否需要公开版、输出目录。
 4. Agent 在**新目录**里生成：
    - `report.html`：单文件离线报告（无外部脚本、字体、图片）；
-   - `annual-data.json`：聚合数据，不含原始提问；
+   - `data/report_data.json`：聚合数据，不含原始提问；
+   - `data/public_stats.json`：公开版聚合子集（若需要公开版）；
    - `share-card.png`：1080×1920 脱敏分享卡；
-   - `cards/`：9 张 1080×1440 卡片（可选）；
+   - `cards/`：约 9–10 张 1080×1440 卡片（可选；1 张纯封面 + 若干内容页）；
    - 可选 `report_public.html`：匿名公开版；
    - `privacy-report.txt` 与 README：口径、限制与扫描结果。
 
@@ -40,15 +41,23 @@
 
 ### 方式 B：装成 Agent Skill
 
+macOS / Linux / Git Bash：
+
 ```bash
 cp -r skills/ai-annual-report ~/.claude/skills/
 ```
 
-然后对 Agent 说：「用 `ai-annual-report` 给我做一份今年的 AI 年度报告」。Skill 会按 `SKILL.md` 的流程执行：先盘点，再确认隐私口径，再生成与验收；其余 Agent 可直接让其读取 `SKILL.md`。
+Windows PowerShell：
+
+```powershell
+Copy-Item -Recurse skills/ai-annual-report "$HOME\.claude\skills\"
+```
+
+然后对 Agent 说：「用 `ai-annual-report` 给我做一份今年的 AI 年度报告」。Skill 会按 `SKILL.md` 的流程执行：先盘点，再确认隐私口径，再生成与验收；其余 Agent 可直接让其读取 `SKILL.md`。Skill 目录自带 `scripts/check_public.py`，单独安装后无需回到仓库根目录即可运行隐私扫描；仓库根目录的 `scripts/check_public.py` 也可用于扫描整个输出包。
 
 ### 方式 C：只用卡片 Prompt
 
-已经有脱敏后的 `public_stats.json`（字段见 `references/schema.md`）？把数据与 [`prompts/03_小红书卡片版.md`](prompts/03_小红书卡片版.md) 一起给 Agent，生成 9 张 1080×1440 卡片与 `cards.html`。
+已经有脱敏后的 `data/public_stats.json`（字段见 `skills/ai-annual-report/references/schema.md`）？把数据与 [`prompts/03_小红书卡片版.md`](prompts/03_小红书卡片版.md) 一起给 Agent，生成约 9–10 张 1080×1440 卡片与 `cards.html`。
 
 ## 一份好的年度报告应该包含什么
 
@@ -65,17 +74,17 @@ cp -r skills/ai-annual-report ~/.claude/skills/
 9. **你也可以做一份**：Prompt 使用步骤与仓库链接。
 10. **数据与边界**：口径、排除项、未知项、隐私声明。
 
-如果想加信或诗作为情绪结尾，请明确它们是文学写作而非新数据源；公开版必须去掉可识别身份与具体项目/私人细节。小红书卡片建议 9 张左右：封面、年度读数、工具迁移、变化、话题、时钟、使用说明书、说话方式、行动指引；按你的真实数据取舍，不要为了凑页数编模块。
+如果想加信或诗作为情绪结尾，请明确它们是文学写作而非新数据源；公开版必须去掉可识别身份与具体项目/私人细节。小红书卡片建议约 9–10 张：1 张**纯主题封面**（只放大字标题与主视觉，不放统计数字、年份、页码；可署用户选择的公开昵称）+ 开篇/年度读数、工具迁移、变化、话题、时钟、使用说明书、说话方式、行动指引等内容页；按你的真实数据取舍，不要为了凑页数编模块。
 
 ## 三条底线
 
 1. **只读本地**：不修改原始日志；SQLite 先复制 db/wal/shm 再查；不破解加密数据库、不启动安装器、不读密钥/凭据、不抓取云端账号。
-2. **不编数**：读不到就写读不到；缺字段不补零、不估算；估算必须标 `≈`。不同平台的 token/工具调用口径不混排。
-3. **隐私分层**：私人完整版可留原话；公开版从 `public_stats.json` + 重写文案重新生成，不含真实姓名、学校、单位、老师/同事、项目代号、专利/未发表结果、原始提问、路径、邮箱/手机号、会话 ID、密钥。发布或 `git push` 之前由你自己确认。
+2. **不编数**：读不到就写读不到；缺字段不补零，优先不估算；确需估算时必须标 `≈` 并写明估算依据。不同平台的 token/工具调用口径不混排。
+3. **隐私分层**：私人完整版可留原话；公开版从 `data/public_stats.json` + 重写文案重新生成，不含真实姓名、学校、单位、老师/同事、项目代号、专利/未发表结果、原始提问、路径、邮箱/手机号、会话 ID、密钥。发布或 `git push` 之前由你自己确认。
 
 ## 视觉与写作风格（参考）
 
-- 冷蓝玻璃、编辑式大数字、足够的留白、正文 15–18px；避免 8–10px 微字和堆满小标签。详见 `references/design.md`。
+- 冷蓝玻璃、编辑式大数字、足够的留白、正文 15–18px；避免 8–10px 微字和堆满小标签。详见 `skills/ai-annual-report/references/design.md`。
 - 第一人称、克制、具体；标题给判断，副标题给数字；少用「震撼/颠覆/神器/作为 AI/希望能帮到你」。
 - 设计系统可由你更换；不要复制未授权的品牌 logo、字体、图片或音乐；使用开源字体请附许可（例如 Noto Sans SC 的 OFL 1.1）。
 
